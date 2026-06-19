@@ -1,0 +1,44 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class DropdownSelection {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+        driver.get("https://example.com");
+
+        // Locate the dropdown
+        WebElement categoryDropdown = driver.findElement(By.id("category"));
+
+        // Create Select object
+        Select select = new Select(categoryDropdown);
+
+        // Old approach (less reliable)
+        // select.selectByIndex(2);
+
+        // Refactored approach (recommended)
+        select.selectByVisibleText("Electronics");
+
+        /*
+         * Why selectByVisibleText() is more reliable:
+         *
+         * 1. The order (index) of dropdown options may change when new
+         *    items are added or removed in dynamic applications like
+         *    Flipkart or Myntra.
+         *
+         * 2. Selecting by visible text makes the test easier to read and
+         *    understand because it clearly indicates which option is chosen.
+         *
+         * 3. Tests are less likely to fail due to changes in option order,
+         *    making them more stable and maintainable.
+         */
+
+        driver.quit();
+    }
+}

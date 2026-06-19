@@ -1,0 +1,49 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class ZomatoCheckboxDemo {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+        driver.get("https://www.zomato.com/");
+
+        Thread.sleep(5000);
+
+        // Locate Veg Only checkbox
+        WebElement vegOnly = driver.findElement(
+                By.xpath("//label[contains(.,'Veg Only')]//input[@type='checkbox']"));
+
+        // Locate Non-Veg checkbox
+        WebElement nonVeg = driver.findElement(
+                By.xpath("//label[contains(.,'Non-Veg')]//input[@type='checkbox']"));
+
+        // Toggle Veg Only
+        vegOnly.click();
+        System.out.println("Veg Only selected: " + vegOnly.isSelected());
+
+        Thread.sleep(2000);
+
+        // Toggle Non-Veg
+        nonVeg.click();
+        System.out.println("Non-Veg selected: " + nonVeg.isSelected());
+
+        Thread.sleep(2000);
+
+        // Uncheck Veg Only
+        vegOnly.click();
+        System.out.println("Veg Only selected after untoggle: " + vegOnly.isSelected());
+
+        // Uncheck Non-Veg
+        nonVeg.click();
+        System.out.println("Non-Veg selected after untoggle: " + nonVeg.isSelected());
+
+        Thread.sleep(2000);
+
+        driver.quit();
+    }
+}

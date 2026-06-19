@@ -1,0 +1,55 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class MultiSelectDropdownDemo {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+
+        // Open DemoQA Select Menu page
+        driver.get("https://demoqa.com/select-menu");
+
+        Thread.sleep(3000);
+
+        // Locate the multi-select dropdown
+        WebElement multiSelectElement =
+                driver.findElement(By.id("cars"));
+
+        // Create Select object
+        Select multiSelect = new Select(multiSelectElement);
+
+        // Verify it supports multiple selection
+        if (multiSelect.isMultiple()) {
+
+            // Select by visible text
+            multiSelect.selectByVisibleText("Volvo");
+
+            // Select by visible text
+            multiSelect.selectByVisibleText("Audi");
+
+            // Select by index
+            multiSelect.selectByIndex(2);
+
+            System.out.println("Multiple teams/options selected successfully.");
+
+            Thread.sleep(3000);
+
+            // Print selected options
+            System.out.println("Selected Options:");
+            multiSelect.getAllSelectedOptions()
+                       .forEach(option -> System.out.println(option.getText()));
+
+            // Deselect all selected options
+            multiSelect.deselectAll();
+        }
+
+        Thread.sleep(2000);
+        driver.quit();
+    }
+}

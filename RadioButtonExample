@@ -1,0 +1,44 @@
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class RadioButtonExample {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        // Launch Chrome browser
+        WebDriver driver = new ChromeDriver();
+
+        driver.manage().window().maximize();
+
+        // Open demo checkout page
+        driver.get("https://example.com/checkout");
+
+        Thread.sleep(3000);
+
+        // Locate payment method radio buttons
+        WebElement paytm = driver.findElement(By.id("paytm"));
+        WebElement phonePe = driver.findElement(By.id("phonepe"));
+        WebElement upi = driver.findElement(By.id("upi"));
+
+        // Select PhonePe
+        phonePe.click();
+
+        // Verify selection
+        if (phonePe.isSelected()) {
+            System.out.println("PhonePe payment method is selected.");
+        } else {
+            System.out.println("PhonePe payment method is NOT selected.");
+        }
+
+        // Print status of all radio buttons
+        System.out.println("Paytm Selected: " + paytm.isSelected());
+        System.out.println("PhonePe Selected: " + phonePe.isSelected());
+        System.out.println("UPI Selected: " + upi.isSelected());
+
+        Thread.sleep(3000);
+
+        driver.quit();
+    }
+}
